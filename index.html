@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coquette Rose</title>
+<meta name="claude:search" content="Coquette Rose is an Arabic birthday surprise: an envelope, a password, a letter, a photo gallery with music and a cake finale, decorated in blush pink roses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9cbd4"/><stop offset=".28" stop-color="#d9788f"/><stop offset=".48" stop-color="#ffe4e9"/><stop offset=".68" stop-color="#d4708a"/><stop offset="1" stop-color="#a94461"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7e3a8"/><stop offset=".45" stop-color="#b98d3e"/><stop offset=".7" stop-color="#fff1c4"/><stop offset="1" stop-color="#9a7230"/>
+    </linearGradient>
+    <symbol id="bow" viewBox="0 0 240 190">
+      <path d="M108 74C82 96 66 130 52 178l20-10 14 18c6-44 20-76 40-102Z" fill="url(#satin)"/>
+      <path d="M132 74c26 22 42 56 56 104l-20-10-14 18c-6-44-20-76-40-102Z" fill="url(#satin)"/>
+      <path d="M114 66C86 24 30 4 14 32S30 108 66 98c22-6 40-18 48-32Z" fill="url(#satin)" stroke="#a94461" stroke-opacity=".35"/>
+      <path d="M126 66c28-42 84-62 100-34s-16 76-52 66c-22-6-40-18-48-32Z" fill="url(#satin)" stroke="#a94461" stroke-opacity=".35"/>
+      <path d="M112 64C86 50 56 40 36 46c18 14 48 26 76 18ZM128 64c26-14 56-24 76-18-18 14-48 26-76 18Z" fill="#8e2f4d" opacity=".38"/>
+      <rect x="102" y="50" width="36" height="36" rx="13" fill="url(#satin)" stroke="#a94461" stroke-opacity=".4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="app">
+  <!-- 1 · Envelope -->
+  <section class="screen s1 is-active" id="s1" aria-labelledby="t1">
+    <img class="deco d-tl" data-img="rose-blush" alt="">
+    <img class="deco d-br" src="assets/images/roses.png" alt="">
+    <img class="deco d-tr" data-img="rose-bud" alt="">
+    <img class="deco d-bl" data-img="rose-cream" alt="">
+    <div class="stack">
+      <p class="script">A little surprise</p>
+      <h1 id="t1" tabindex="-1">عندك رسالة صغيرة…</h1>
+      <button class="envelope" id="envelope" type="button" aria-label="افتحي الظرف">
+        <img class="env-img" src="assets/images/envelope.png" alt="">
+        <span class="env-back"></span>
+        <span class="env-paper"><span class="script">for you</span></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <svg class="env-bow" aria-hidden="true"><use href="#bow"/></svg>
+        <span class="seal" aria-hidden="true">♥</span>
+      </button>
+      <p class="hint">اضغطي على الظرف لفتح المفاجأة</p>
+    </div>
+  </section>
+
+  <!-- 2 · Password -->
+  <section class="screen s2" id="s2" aria-labelledby="t2" hidden>
+    <div class="card paper">
+      <img class="corner c-tl" data-img="rose-pink" alt="">
+      <img class="corner c-br" data-img="rose-blush" alt="">
+      <svg class="lock" viewBox="0 0 48 56" aria-hidden="true">
+        <path d="M13 26V16a11 11 0 0 1 22 0v10" fill="none" stroke="url(#gold)" stroke-width="5"/>
+        <rect x="6" y="24" width="36" height="28" rx="8" fill="url(#gold)"/>
+        <path d="M24 46c-12-8-7-15 0-9 7-6 12 1 0 9Z" fill="#7a1f38"/>
+      </svg>
+      <h2 id="t2" tabindex="-1">اكتبي كلمة السر<br><small>للكشف عن المفاجأة</small></h2>
+      <form id="pw-form" novalidate>
+        <label class="sr" for="pw">كلمة السر</label>
+        <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••••••" dir="ltr" aria-describedby="pw-error">
+        <button class="btn" type="submit">فتح المفاجأة</button>
+        <p id="pw-error" class="error" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3 · Transition -->
+  <section class="screen s3" id="s3" aria-labelledby="t3" hidden>
+    <div id="sparks" aria-hidden="true"></div>
+    <div class="stack">
+      <div class="glass-wrap" aria-hidden="true">
+        <img class="g-rose a" data-img="rose-pink" alt="">
+        <img class="g-rose b" data-img="rose-cream" alt="">
+        <svg class="hourglass" viewBox="0 0 120 180">
+          <defs><clipPath id="hg"><path d="M28 22h64c0 40-24 52-26 68 2 16 26 28 26 68H28c0-40 24-52 26-68-2-16-26-28-26-68Z"/></clipPath></defs>
+          <path d="M28 22h64c0 40-24 52-26 68 2 16 26 28 26 68H28c0-40 24-52 26-68-2-16-26-28-26-68Z" fill="#ffffff" fill-opacity=".45" stroke="url(#gold)" stroke-width="3"/>
+          <g clip-path="url(#hg)" fill="#d9788f">
+            <rect class="sand-top" x="20" y="44" width="80" height="46"/>
+            <rect class="sand-stream" x="58.5" y="88" width="3" height="70"/>
+            <ellipse class="sand-bottom" cx="60" cy="160" rx="38" ry="34"/>
+          </g>
+          <rect x="16" y="8" width="88" height="14" rx="7" fill="url(#gold)"/>
+          <rect x="16" y="158" width="88" height="14" rx="7" fill="url(#gold)"/>
+        </svg>
+      </div>
+      <h2 id="t3" tabindex="-1">استعدي لمفاجأة صغيرة…</h2>
+      <div class="progress" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- 4 · Letter -->
+  <section class="screen s4" id="s4" aria-labelledby="t4" hidden>
+    <div class="letter-wrap">
+      <div class="lw-flap" aria-hidden="true"></div>
+      <article class="letter paper">
+        <p class="script date" data-bind="birthdayDate"></p>
+        <p class="to" data-bind="to"></p>
+        <h2 id="t4" tabindex="-1" data-bind="letterTitle"></h2>
+        <div class="lines" id="lines"></div>
+        <p class="sign" data-bind="letterSignature"></p>
+      </article>
+      <div class="pocket" aria-hidden="true">
+        <svg class="pocket-bow"><use href="#bow"/></svg>
+      </div>
+      <img class="lw-rose a" data-img="rose-blush" alt="">
+      <img class="lw-rose b" data-img="rose-bud" alt="">
+    </div>
+    <button class="btn" data-go="s5" type="button">كمّلي المفاجأة</button>
+  </section>
+
+  <!-- 5 · Gallery -->
+  <section class="screen s5" id="s5" aria-labelledby="t5" hidden>
+    <header>
+      <p class="script">Our memories</p>
+      <h2 id="t5" tabindex="-1">ذكرياتنا الحلوة</h2>
+    </header>
+    <div class="gallery" id="gallery"></div>
+    <div class="player paper">
+      <button id="play" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <div class="track">
+        <strong data-bind="musicTitle"></strong>
+        <span id="status" aria-live="polite">اضغطي للتشغيل</span>
+      </div>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <button class="btn" data-go="s6" type="button">آخر مفاجأة</button>
+  </section>
+
+  <!-- 6 · Celebration -->
+  <section class="screen s6" id="s6" aria-labelledby="t6" hidden>
+    <div id="hearts" aria-hidden="true"></div>
+    <canvas id="smoke" aria-hidden="true"></canvas>
+    <div class="lights" aria-hidden="true" id="lights"></div>
+    <div class="finale">
+      <h2 id="t6" tabindex="-1" class="script happy" lang="en" dir="ltr">Happy Birthday ❤️</h2>
+      <p class="name" data-bind="recipientName"></p>
+      <p class="wish" data-bind="finalWish"></p>
+      <p class="reason" data-bind="finalReason"></p>
+    </div>
+    <p class="wish-hint" id="wish-hint" aria-live="polite">اتمني أمنية… ودوسي على الشمع ✨</p>
+    <div class="table">
+      <div class="cake-box">
+      <img class="t-rose l" data-img="rose-blush" alt="ورود وردية">
+      <svg class="cake" viewBox="0 0 440 340" role="img" aria-label="تورتة عيد ميلاد وردية بالشموع وحولها هدايا">
+        <defs>
+          <linearGradient id="icing" x1="0" x2="1">
+            <stop offset="0" stop-color="#c9607d"/><stop offset=".3" stop-color="#f6b9c7"/><stop offset=".48" stop-color="#ffdbe2"/><stop offset="1" stop-color="#b44d6b"/>
+          </linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="220" cy="318" rx="210" ry="18" fill="#000" opacity=".3"/>
+        <image href="assets/images/gifts.png" width="440" height="340"/>
+        <image href="assets/images/birthday-cake.png" width="440" height="340"/>
+        <g id="candles"></g>
+      </svg>
+      <button class="blow" id="blow" type="button" aria-label="اطفي الشمع"></button>
+      </div>
+      <img class="t-rose r" data-img="rose-pink" alt="">
+    </div>
+    <button class="btn light" id="final" type="button"></button>
+    <p class="final-note" id="final-note" role="status"></p>
+    <button class="replay" id="replay" type="button">↻ من البداية</button>
+  </section>
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>
